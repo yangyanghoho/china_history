@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#f3eee2"/>
+  <rect x="10" y="10" width="44" height="44" rx="4" fill="#b33b2e"/>
+  <rect x="13" y="13" width="38" height="38" rx="2" fill="none" stroke="#f3eee2" stroke-width="1.6"/>
+  <text x="32" y="44" text-anchor="middle" font-size="31" fill="#f3eee2"
+    font-family="Kaiti SC, STKaiti, KaiTi, 楷体, serif">史</text>
+</svg>
