@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>华夏编年 · 商周至明清</title>
+  <meta name="description" content="华夏编年：从商朝到清朝的中国历史编年。历代帝王世系、在位年代、年号与重大历史事件，依据二十四史与《清史稿》等正史整理，可离线使用。">
+  <meta name="theme-color" content="#f3eee2" id="metaTheme">
+  <meta name="color-scheme" content="light dark">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="华夏编年">
+  <style>
+    /* 样式表到达前先铺好底色，避免白屏闪烁 */
+    html { background: #f3eee2; }
+    html[data-theme="dark"] { background: #121417; }
+  </style>
+  <script>
+    // 首帧前确定昼 / 夜，避免闪烁
+    (function () {
+      var d = document.documentElement, t = null;
+      try { t = localStorage.getItem('biannian-theme'); } catch (e) {}
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.dataset.theme = t;
+    })();
+
+    // iOS 主屏幕（PWA）模式 + black-translucent 状态栏时，100vh / 100dvh 会比屏幕矮，
+    // 底部出现留白。这里按屏幕物理尺寸算出真实高度，写入 --app-h，并给 html 加 ios-pwa 类。
+    (function () {
+      var ua = navigator.userAgent;
+      var isIOS = /iPhone|iPod/.test(ua);
+      var standalone = navigator.standalone === true ||
+        (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+      if (!isIOS || !standalone) return;
+      var root = document.documentElement;
+      root.classList.add('ios-pwa');
+      function fit() {
+        var landscape = window.innerWidth > window.innerHeight;
+        var full = landscape ? Math.min(screen.width, screen.height) : Math.max(screen.width, screen.height);
+        root.style.setProperty('--app-h', Math.max(full, window.innerHeight) + 'px');
+      }
+      fit();
+      window.addEventListener('resize', fit);
+      window.addEventListener('orientationchange', function () { setTimeout(fit, 300); });
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 印章斑驳 / 水墨晕染滤镜 -->
+  <svg class="ink-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="seal-tex" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="9" result="n" />
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4 0 0 0 3.1" result="m" />
+        <feComposite in="SourceGraphic" in2="m" operator="in" result="c" />
+        <feDisplacementMap in="c" in2="n" scale="1.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="wash" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="7" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G" result="d" />
+        <feGaussianBlur in="d" stdDeviation="2.5" />
+      </filter>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="nav" id="nav">
+    <a class="logo" href="#/" aria-label="华夏编年 · 首页"><span class="seal seal-logo">史</span>华夏编年</a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#/" data-tab="home">长河</a>
+      <a href="#/events" data-tab="events">年表</a>
+      <a href="#/search" data-tab="search">查询</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="circle-btn" id="dynBtn" type="button" aria-label="朝代目录" title="朝代目录">朝</button>
+      <button class="circle-btn theme-btn" id="themeBtn" type="button" aria-label="切换昼夜">
+        <span class="t-day" aria-hidden="true">昼</span><span class="t-night" aria-hidden="true">夜</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 首页：首屏 + 长河 + 朝代 -->
+    <section class="view" id="view-home" aria-label="首页">
+      <div class="hero">
+        <svg class="hero-ink" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <g filter="url(#wash)">
+            <path class="m3" d="M0 360 C120 300 210 250 320 290 C420 330 470 230 580 210 C690 190 760 300 860 280 C960 260 1040 200 1200 240 L1200 520 L0 520Z" />
+            <path class="m2" d="M0 420 C140 360 250 380 360 340 C470 300 560 380 690 360 C820 340 900 290 1020 320 C1100 340 1150 330 1200 320 L1200 520 L0 520Z" />
+            <path class="m1" d="M0 470 C160 430 300 460 440 430 C600 400 720 450 860 440 C1000 430 1100 410 1200 420 L1200 520 L0 520Z" />
+          </g>
+          <circle class="sun" cx="930" cy="140" r="46" />
+        </svg>
+        <div class="hero-mist" aria-hidden="true"></div>
+
+        <div class="hero-title">
+          <h1 class="v-title">华夏编年</h1>
+          <p class="v-sub">上起殷商<br>下迄清亡</p>
+          <span class="seal">信史</span>
+        </div>
+
+        <div class="hero-intro">
+          <p class="almanac"><span id="todayGz">丙午年</span><i>·</i><span>距清亡</span><span id="sinceQing">—</span><span>年</span></p>
+          <p class="hero-lead">三千五百余年，<span id="statDyn">—</span>个朝代与政权，<br class="m"><span id="statRuler">—</span>位君主，<span id="statEvent">—</span>件大事。<br>一卷读完，从牧野到紫禁城。</p>
+          <div class="cta">
+            <a class="btn ink" href="#river">展卷 <span aria-hidden="true">→</span></a>
+            <a class="btn line" href="#/search">查一年</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="section" id="river" aria-labelledby="riverTitle">
+        <header class="sec-head">
+          <span class="sec-no">壹</span>
+          <h2 id="riverTitle">长河</h2>
+          <p class="sec-desc">按真实年代比例排开的朝代长卷。左右拖动浏览，点击色块进入朝代。上方主线为中原王朝，下方为同时并立的政权。</p>
+        </header>
+        <div class="river-wrap">
+          <div class="river" id="riverScroll" tabindex="0" aria-label="朝代年代长卷，可左右滚动">
+            <div class="river-track" id="riverTrack"></div>
+          </div>
+          <div class="river-zoom" role="group" aria-label="缩放长卷">
+            <button class="circle-btn sm" type="button" id="zoomOut" aria-label="缩小">−</button>
+            <button class="circle-btn sm" type="button" id="zoomIn" aria-label="放大">＋</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="dynasties" aria-labelledby="dynTitle">
+        <header class="sec-head">
+          <span class="sec-no">贰</span>
+          <h2 id="dynTitle">朝代</h2>
+          <p class="sec-desc" id="dynDesc">点开每一卷，看帝王世系与大事记。</p>
+        </header>
+        <div id="eraList"></div>
+      </section>
+
+      <section class="section note" aria-labelledby="noteTitle">
+        <header class="sec-head">
+          <span class="sec-no">叁</span>
+          <h2 id="noteTitle">凡例</h2>
+        </header>
+        <ol class="fanli">
+          <li>本编只录正史：帝王世系、年号与事件依据《史记》至《明史》的二十四史及《清史稿》《资治通鉴》，并参照通行中国史教材；不收野史、传说与演义。</li>
+          <li>公元前 841 年（西周共和元年）以前的年代尚无定论，采用“夏商周断代工程”的年表，均为约数，标“约”字。</li>
+          <li>帝王在位年份以即位之年至去位之年计；古人多“逾年改元”，故与年号元年可能相差一年。</li>
+          <li>公元前以“前”字表示，历史纪年中没有公元 0 年；干支纪年按公历年份推算，仅供对照。</li>
+          <li>三国、南北朝、五代等分立时期按政权分列；十六国、十国、春秋战国诸侯以“列国”表列出。</li>
+        </ol>
+      </section>
+    </section>
+
+    <!-- 朝代详情 -->
+    <section class="view" id="view-dyn" aria-label="朝代" hidden>
+      <article class="dyn" id="dynArticle"></article>
+    </section>
+
+    <!-- 大事年表 -->
+    <section class="view" id="view-events" aria-label="大事年表" hidden>
+      <div class="section page">
+        <header class="sec-head">
+          <span class="sec-no">年</span>
+          <h2>大事年表</h2>
+          <p class="sec-desc">按年代排列的全部大事。可按类别筛选，或只看重大事件。</p>
+        </header>
+        <div class="toolbar">
+          <div class="chips" id="catChips" role="group" aria-label="事件类别"></div>
+          <label class="switch"><input type="checkbox" id="keyOnly"><span></span>只看重大</label>
+        </div>
+        <p class="count" id="evCount" aria-live="polite"></p>
+        <div class="annals" id="annals"></div>
+      </div>
+    </section>
+
+    <!-- 查询 -->
+    <section class="view" id="view-search" aria-label="查询" hidden>
+      <div class="section page">
+        <header class="sec-head">
+          <span class="sec-no">查</span>
+          <h2>查询</h2>
+          <p class="sec-desc">输入一个年份，看那一年谁在位、发生了什么；或输入帝王、年号、人物、事件关键词。</p>
+        </header>
+
+        <form class="year-form" id="yearForm" autocomplete="off">
+          <div class="seg" role="group" aria-label="公元前 / 公元">
+            <button type="button" data-era="bc">公元前</button>
+            <button type="button" data-era="ad">公元</button>
+          </div>
+          <input id="yearInput" type="number" inputmode="numeric" min="1" max="1912" placeholder="年份，如 755" aria-label="年份">
+          <span class="unit">年</span>
+          <button class="btn ink" type="submit">查年</button>
+        </form>
+        <input class="year-range" id="yearRange" type="range" min="-1599" max="1912" step="1" aria-label="拖动选择年份">
+        <div class="year-result" id="yearResult" aria-live="polite"></div>
+
+        <label class="search">
+          <span aria-hidden="true">寻</span>
+          <input id="q" type="search" placeholder="帝王、年号、人物、事件…  如：贞观、岳飞、变法" aria-label="关键词搜索">
+        </label>
+        <div class="results" id="results" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>华夏编年 · 以正史为据 · <span id="ver">离线可用</span></p>
+    <a href="#top" class="to-top" id="toTop">回到卷首 ↑</a>
+  </footer>
+
+  <!-- 朝代目录 -->
+  <dialog class="drawer" id="drawer" aria-label="朝代目录">
+    <div class="drawer-inner">
+      <header class="drawer-head">
+        <h2>朝代目录</h2>
+        <button class="circle-btn" type="button" id="drawerClose" aria-label="关闭">✕</button>
+      </header>
+      <nav id="drawerList" aria-label="朝代列表"></nav>
+    </div>
+  </dialog>
+
+  <nav class="tabbar" aria-label="底部导航">
+    <a href="#/" data-tab="home"><b>河</b>长河</a>
+    <a href="#/events" data-tab="events"><b>年</b>年表</a>
+    <a href="#/search" data-tab="search"><b>查</b>查询</a>
+    <button type="button" id="tabDyn"><b>朝</b>朝代</button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
